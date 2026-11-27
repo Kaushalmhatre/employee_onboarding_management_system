@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Onboarding</h1>
+    <p class="subtitle">Register a New Employee</p>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('add_employee') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <h2>Personal Information</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Employee ID *</label>
+                <input type="text" name="employee_id" required>
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="full_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth *</label>
+                <input type="date" name="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number *</label>
+                <input type="tel" name="contact"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Address *</label>
+                <textarea name="address" required></textarea>
+            </div>
+
+        </div>
+
+        <h2>Professional Information</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Department *</label>
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    <option>IT</option>
+                    <option>HR</option>
+                    <option>Finance</option>
+                    <option>Marketing</option>
+                    <option>Security</option>
+                    <option>Sales</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Designation *</label>
+                <input type="text" name="designation" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Joining *</label>
+                <input type="date" name="joining_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Employment Type *</label>
+                <select name="employment_type" required>
+                    <option value="">Select Type</option>
+                    <option>Full Time</option>
+                    <option>Part Time</option>
+                    <option>Intern</option>
+                    <option>Contract</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Emergency Contact *</label>
+                <input type="tel" name="emergency_contact"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+        </div>
+
+        <h2>Employee Documents</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Resume / CV</label>
+                <input type="file" name="resume"
+                       accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="form-group">
+                <label>Aadhaar Card (Dummy)</label>
+                <input type="file" name="aadhaar"
+                       accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="form-group">
+                <label>PAN Card (Dummy)</label>
+                <input type="file" name="pan"
+                       accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="form-group">
+                <label>Educational Certificates</label>
+                <input type="file" name="education"
+                       accept=".pdf,.jpg,.jpeg,.png" multiple>
+            </div>
+
+            <div class="form-group">
+                <label>Photograph</label>
+                <input type="file" name="photo"
+                       accept=".jpg,.jpeg,.png">
+            </div>
+
+            <div class="form-group">
+                <label>Other Documents</label>
+                <input type="file" name="other_documents"
+                       accept=".pdf,.jpg,.jpeg,.png" multiple>
+            </div>
+
+        </div>
+
+        <button type="submit">Register Employee</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('home') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

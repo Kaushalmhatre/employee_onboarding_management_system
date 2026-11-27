@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Employee Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Update Employee Details</h1>
+    <p>Edit the employee information below.</p>
+
+    <!-- Display Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('edit_employee', employee_id=employee['employee_id']) }}">
+
+        <h2>Personal Information</h2>
+
+        <label>Employee ID</label>
+        <input type="text"
+               name="employee_id"
+               value="{{ employee['employee_id'] }}"
+               readonly required>
+
+        <label>Full Name</label>
+        <input type="text"
+               name="full_name"
+               value="{{ employee['full_name'] }}"
+               required>
+
+        <label>Date of Birth</label>
+        <input type="date"
+               name="dob"
+               value="{{ employee['dob'] }}"
+               required>
+
+        <label>Contact Number</label>
+        <input type="tel"
+               name="contact"
+               value="{{ employee['contact'] }}"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               value="{{ employee['email'] }}"
+               required>
+
+        <label>Address</label>
+        <textarea name="address"
+                  required>{{ employee['address'] }}</textarea>
+
+
+        <h2>Professional Information</h2>
+
+        <label>Department</label>
+        <select name="department" required>
+
+            {% for d in ['IT', 'HR', 'Finance', 'Marketing', 'Security', 'Sales'] %}
+
+                <option value="{{ d }}"
+                    {% if employee['department'] == d %}selected{% endif %}>
+                    {{ d }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Designation</label>
+        <input type="text"
+               name="designation"
+               value="{{ employee['designation'] }}"
+               required>
+
+        <label>Date of Joining</label>
+        <input type="date"
+               name="joining_date"
+               value="{{ employee['joining_date'] }}"
+               required>
+
+        <label>Employment Type</label>
+        <select name="employment_type" required>
+
+            {% for t in ['Full Time', 'Part Time', 'Intern', 'Contract'] %}
+
+                <option value="{{ t }}"
+                    {% if employee['employment_type'] == t %}selected{% endif %}>
+                    {{ t }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Emergency Contact</label>
+        <input type="tel"
+               name="emergency_contact"
+               value="{{ employee['emergency_contact'] }}"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+
+        <br><br>
+
+        <button type="submit">
+            Update Employee
+        </button>
+
+        <a href="{{ url_for('employee_details', employee_id=employee['employee_id']) }}">
+            Cancel
+        </a>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('employee_list') }}">
+        Back to Employee List
+    </a>
+
+</div>
+
+</body>
+</html>

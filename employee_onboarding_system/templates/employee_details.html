@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Employee Profile</h1>
+
+    <h2>Personal Information</h2>
+
+    <p><b>Employee ID:</b> {{ employee['employee_id'] }}</p>
+    <p><b>Full Name:</b> {{ employee['full_name'] }}</p>
+    <p><b>Date of Birth:</b> {{ employee['dob'] }}</p>
+    <p><b>Contact:</b> {{ employee['contact'] }}</p>
+    <p><b>Email:</b> {{ employee['email'] }}</p>
+    <p><b>Address:</b> {{ employee['address'] }}</p>
+
+    <h2>Professional Information</h2>
+
+    <p><b>Department:</b> {{ employee['department'] }}</p>
+    <p><b>Designation:</b> {{ employee['designation'] }}</p>
+    <p><b>Joining Date:</b> {{ employee['joining_date'] }}</p>
+    <p><b>Employment Type:</b> {{ employee['employment_type'] }}</p>
+    <p><b>Emergency Contact:</b>
+       {{ employee['emergency_contact'] }}</p>
+
+    <h2>Uploaded Documents</h2>
+
+    {% for doc in documents %}
+        <p>
+            <b>{{ doc['document_type'] }}:</b>
+            {{ doc['document_name'] }}
+
+            <a href="{{ url_for('view_document',
+            document_id=doc['id']) }}">Download</a>
+        </p>
+    {% else %}
+        <p>No documents uploaded.</p>
+    {% endfor %}
+
+    <br>
+
+    <a href="{{ url_for('edit_employee',
+    employee_id=employee['employee_id']) }}">
+        <button>Edit Employee</button>
+    </a>
+
+    <a href="{{ url_for('employee_list') }}">
+        <button>Back to Employee List</button>
+    </a>
+
+</div>
+
+</body>
+</html>

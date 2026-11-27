@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard | Employee Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">HR</div>
+            <div>
+                <h2>PeopleDesk</h2>
+                <small>Employee Management</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <a href="{{ url_for('home') }}" class="nav-link active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="{{ url_for('add_employee') }}" class="nav-link">
+            <span>＋</span> Add Employee
+        </a>
+
+        <a href="{{ url_for('employee_list') }}" class="nav-link">
+            <span>♙</span> Employee Records
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>HR Administration</p>
+            <small>Employee Management System</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your HR administration panel.</p>
+            </div>
+
+            <a href="{{ url_for('add_employee') }}"
+               class="primary-button">
+                + Add Employee
+            </a>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <h2>Employee Overview</h2>
+                <p>Monitor your employee records and workforce information.</p>
+            </div>
+            <div class="welcome-icon">♙</div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <p>Total Employees</p>
+                <h2>{{ total }}</h2>
+                <small>Registered employees</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▦</div>
+                <p>Departments</p>
+                <h2>{{ departments }}</h2>
+                <small>Active departments</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Full-Time Employees</p>
+                <h2>{{ full_time }}</h2>
+                <small>Full-time workforce</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">★</div>
+                <p>Interns</p>
+                <h2>{{ interns }}</h2>
+                <small>Internship workforce</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Department Overview</h2>
+                        <p>Employees in each department</p>
+                    </div>
+                </div>
+
+                {% for item in chart_data %}
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>{{ item.department }}</span>
+                            <strong>{{ item.employee_count }}</strong>
+                        </div>
+
+                        <div class="chart-track">
+                            <div class="chart-bar"
+                                 style="width: {{ item.percentage }}%">
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="empty-message">
+                        No department data available yet.
+                    </p>
+                {% endfor %}
+            </div>
+
+            <div class="panel quick-panel">
+                <h2>Quick Actions</h2>
+                <p>Manage your employee information.</p>
+
+                <a href="{{ url_for('add_employee') }}"
+                   class="action-link">
+                    <span class="action-symbol">＋</span>
+                    <span>
+                        <strong>Register Employee</strong>
+                        <small>Add a new employee record</small>
+                    </span>
+                    <span class="arrow">›</span>
+                </a>
+
+                <a href="{{ url_for('employee_list') }}"
+                   class="action-link">
+                    <span class="action-symbol">♙</span>
+                    <span>
+                        <strong>View Employees</strong>
+                        <small>Search and manage records</small>
+                    </span>
+                    <span class="arrow">›</span>
+                </a>
+            </div>
+
+        </section>
+
+        <section class="panel recent-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Recently Added Employees</h2>
+                    <p>Your latest five employee registrations</p>
+                </div>
+
+                <a href="{{ url_for('employee_list') }}"
+                   class="view-all">
+                    View All →
+                </a>
+            </div>
+
+            <form action="{{ url_for('employee_list') }}"
+                  method="GET"
+                  class="dashboard-search">
+                <input type="text"
+                       name="search"
+                       placeholder="Search by Employee ID or Name...">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Employment Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for emp in recent %}
+                        <tr>
+                            <td>{{ emp['employee_id'] }}</td>
+                            <td><strong>{{ emp['full_name'] }}</strong></td>
+                            <td>{{ emp['department'] }}</td>
+                            <td>{{ emp['designation'] }}</td>
+                            <td>
+                                <span class="type-badge">
+                                    {{ emp['employment_type'] }}
+                                </span>
+                            </td>
+                            <td>
+                                <a class="view-link"
+                                   href="{{ url_for('employee_details', employee_id=emp['employee_id']) }}">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No employees registered yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            Employee Management System · HR Administration
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
